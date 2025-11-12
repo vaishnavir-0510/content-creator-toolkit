@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CreatorSafe — Content Creator's Ultimate Toolkit</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --accent-2: #8b5cf6;
+      --accent-3: #3b82f6;
+      --border: #e2e8f0;
+      --shadow: rgba(15, 23, 42, 0.08);
+      --shadow-lg: rgba(15, 23, 42, 0.15);
+      --success: #10b981;
+      --gradient-1: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      --gradient-2: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      --gradient-3: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --gradient-4: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1020;
+      --bg-secondary: #0f1726;
+      --card: #141b2e;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: rgba(0, 0, 0, 0.3);
+      --shadow-lg: rgba(0, 0, 0, 0.5);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .bg-animated {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1; overflow: hidden; opacity: 0.4;
+    }
+    .bg-shape {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      animation: float-shape 20s infinite ease-in-out;
+    }
+    .shape-1 { width: 400px; height: 400px; background: var(--gradient-1); top: -10%; left: -5%; animation-delay: 0s; }
+    .shape-2 { width: 350px; height: 350px; background: var(--gradient-2); top: 50%; right: -10%; animation-delay: 5s; }
+    .shape-3 { width: 300px; height: 300px; background: var(--gradient-3); bottom: -10%; left: 40%; animation-delay: 10s; }
+    
+    @keyframes float-shape {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, -50px) rotate(90deg); }
+      50% { transform: translate(-30px, 50px) rotate(180deg); }
+      75% { transform: translate(30px, 30px) rotate(270deg); }
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--border);
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: all 0.3s ease;
+    }
+    [data-theme="dark"] header { background: rgba(20, 27, 46, 0.95); }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 1rem; }
+    .logo {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: var(--gradient-1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 25px rgba(244, 63, 94, 0.3);
+      animation: pulse-logo 3s infinite;
+    }
+    @keyframes pulse-logo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(244, 63, 94, 0.5); }
+    }
+
+    .brand-text h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand-text p { font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+    .theme-toggle {
+      width: 60px; height: 32px; background: var(--border);
+      border-radius: 20px; position: relative; cursor: pointer;
+      transition: all 0.3s ease; border: none;
+    }
+    .theme-toggle:hover { transform: scale(1.05); }
+    .theme-toggle-thumb {
+      width: 26px; height: 26px; background: white;
+      border-radius: 50%; position: absolute; top: 3px; left: 3px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    [data-theme="dark"] .theme-toggle-thumb { left: 31px; background: var(--accent-2); }
+
+    /* Layout */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+    }
+
+    .sidebar { position: sticky; top: 120px; height: fit-content; }
+    .tools-nav {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 30px var(--shadow);
+      animation: slideInLeft 0.6s ease;
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .tools-nav h3 {
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tool-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem; border-radius: 12px; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: 0.5rem; font-weight: 600;
+      position: relative; overflow: hidden;
+    }
+    .tool-item::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    .tool-item:hover::before { left: 100%; }
+    .tool-item:hover {
+      background: var(--bg-secondary);
+      transform: translateX(8px);
+    }
+    .tool-item.active {
+      background: var(--gradient-1);
+      color: white;
+      box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+    }
+    .tool-icon {
+      font-size: 1.5rem; width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+    .tool-item.active .tool-icon { background: rgba(255, 255, 255, 0.2); }
+
+    .info-card {
+      background: var(--gradient-2);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 18px;
+      margin-top: 1.5rem;
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+      animation: slideInLeft 0.8s ease;
+    }
+    .info-card h4 { margin-bottom: 0.75rem; font-size: 1.1rem; }
+    .info-card p { font-size: 0.9rem; opacity: 0.9; line-height: 1.6; }
+
+    /* Main Content */
+    .main-content { animation: fadeInUp 0.6s ease; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tool-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 30px var(--shadow);
+      animation: fadeIn 0.5s ease;
+    }
+    .tool-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .tool-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem; padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .tool-header-icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; box-shadow: 0 4px 15px var(--shadow);
+    }
+    .tool-header h2 { font-size: 2rem; font-weight: 800; }
+    .tool-header p { color: var(--text-secondary); margin-top: 0.5rem; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 3px dashed var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background: var(--bg-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+    .dropzone::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: rgba(244, 63, 94, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: all 0.5s ease;
+    }
+    .dropzone:hover::before,
+    .dropzone.drag::before {
+      width: 600px;
+      height: 600px;
+    }
+    .dropzone:hover,
+    .dropzone.drag {
+      border-color: var(--accent);
+      transform: scale(1.02);
+      box-shadow: 0 12px 40px rgba(244, 63, 94, 0.2);
+    }
+    .dropzone-content { position: relative; z-index: 1; }
+    .dropzone-icon {
+      width: 80px; height: 80px;
+      margin: 0 auto 1.5rem;
+      background: var(--gradient-1);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 8px 25px rgba(244, 63, 94, 0.3);
+      transition: all 0.4s ease;
+    }
+    .dropzone:hover .dropzone-icon {
+      transform: scale(1.15) rotate(5deg);
+    }
+    .dropzone h4 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .dropzone p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    /* Preview Card */
+    .preview-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+    .preview-card img {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px var(--shadow);
+      animation: fadeIn 0.5s ease;
+    }
+    .preview-card .stats {
+      margin-top: 1.5rem; width: 100%;
+      padding: 1rem; background: var(--card);
+      border-radius: 12px; border: 1px solid var(--border);
+    }
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+    .stat-label { color: var(--text-secondary); }
+    .stat-value { font-weight: 700; color: var(--text); }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 200px;
+    }
+    .control-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(244, 63, 94, 0.4);
+    }
+    .btn:active { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--gradient-1);
+      color: white;
+      box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+    }
+    .btn-secondary {
+      background: var(--gradient-2);
+      color: white;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+      border-color: var(--accent);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Inputs */
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.1);
+      transform: translateY(-2px);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: var(--border);
+      outline: none;
+      -webkit-appearance: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
+      transition: all 0.3s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.6);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Preset Grid */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .preset-btn {
+      padding: 1.25rem;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      text-align: center;
+    }
+    .preset-btn:hover {
+      background: var(--card);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px var(--shadow);
+    }
+    .preset-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .preset-name { font-size: 1rem; margin-bottom: 0.25rem; }
+    .preset-size { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* Output */
+    .output {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      min-height: 120px;
+      font-family: 'Monaco', monospace;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* Analysis Cards */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .analysis-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .analysis-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px var(--shadow);
+    }
+    .analysis-card .value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .analysis-card .label {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Power Words */
+    .power-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .power-word {
+      padding: 0.5rem 1rem;
+      background: rgba(244, 63, 94, 0.1);
+      color: var(--accent);
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(244, 63, 94, 0.2);
+    }
+
+    /* Social Preview */
+    .social-preview {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-top: 1.5rem;
+      animation: fadeIn 0.5s ease;
+    }
+    .social-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .social-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+    }
+    .social-username { font-weight: 700; font-size: 1.1rem; }
+    .social-handle { color: var(--text-secondary); font-size: 0.9rem; }
+    .social-content { line-height: 1.8; margin-bottom: 1rem; }
+    .social-link {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      display: block;
+      margin-top: 1rem;
+    }
+
+    /* Loading */
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(244, 63, 94, 0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Messages */
+    .message {
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 600;
+      animation: slideIn 0.4s ease;
+    }
+    .message.success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 2px solid var(--success);
+      color: var(--success);
+    }
+    .message.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 2px solid #ef4444;
+      color: #ef4444;
+    }
+    .message.info {
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px solid var(--accent-3);
+      color: var(--accent-3);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-secondary);
+      margin-top: 4rem;
+    }
+
+    /* Utility */
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mt-3 { margin-top: 1.5rem; }
+    .mt-4 { margin-top: 2rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .mb-3 { margin-bottom: 1.5rem; }
+    .text-secondary { color: var(--text-secondary); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .container { grid-template-columns: 1fr; }
+      .sidebar { position: relative; top: 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .header-content { flex-direction: column; text-align: center; }
+      .brand { flex-direction: column; }
+      .tool-panel { padding: 1.5rem; }
+      .preset-grid { grid-template-columns: 1fr; }
+      .analysis-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <!-- Animated Background -->
+  <div class="bg-animated">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="logo">🎨</div>
+        <div class="brand-text">
+          <h1>CreatorSafe</h1>
+          <p>Content Creator's Ultimate Toolkit</p>
+        </div>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <div class="theme-toggle-thumb">
+          <span id="themeIcon">☀️</span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="tools-nav">
+        <h3>🛠️ Tools</h3>
+        <div class="tool-item active" onclick="switchTool('optimizer', this)">
+          <div class="tool-icon">📷</div>
+          <span>Image Optimizer</span>
+        </div>
+        <div class="tool-item" onclick="switchTool('resize', this)">
+          <div class="tool-icon">🖼️</div>
+          <span>Resize & Crop</span>
+        </div>
+        <div class="tool-item" onclick="switchTool('watermark', this)">
+          <div class="tool-icon">💧</div>
+          <span>Watermark</span>
+        </div>
+        <div class="tool-item" onclick="switchTool('headline', this)">
+          <div class="tool-icon">✍️</div>
+          <span>Headline Analyzer</span>
+        </div>
+        <div class="tool-item" onclick="switchTool('preview', this)">
+          <div class="tool-icon">📱</div>
+          <span>Social Preview</span>
+        </div>
+        <div class="tool-item" onclick="switchTool('linebreak', this)">
+          <div class="tool-icon">↩️</div>
+          <span>Line Break Tool</span>
+        </div>
+        <div class="tool-item" onclick="switchTool('stripper', this)">
+          <div class="tool-icon">🔎</div>
+          <span>Text Cleaner</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4>✨ Quick Tips</h4>
+        <p>All tools run offline in your browser. Drag & drop images for quick processing. Use presets for popular platform sizes.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Image Optimizer Tool -->
+      <div id="optimizer" class="tool-panel active">
+        <div class="tool-header">
+          <div class="tool-header-icon" style="background: var(--gradient-1);">📷</div>
+          <div>
+            <h2>Image Optimizer</h2>
+            <p>Compress and optimize images for web and social media</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="dropzone" id="optDropzone">
+              <div class="dropzone-content">
+                <div class="dropzone-icon">📷</div>
+                <h4>Drop image here or click to upload</h4>
+                <p>Supports JPEG, PNG, WebP • Max 20MB</p>
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="control-group">
+                <label class="control-label">
+                  🎚️ Quality: <span id="qualityValue">85</span>%
+                </label>
+                <input type="range" id="optQuality" min="10" max="100" value="85">
+              </div>
+              <div class="control-group">
+                <label class="control-label">📦 Format</label>
+                <select id="optFormat">
+                  <option value="image/jpeg">JPEG</option>
+                  <option value="image/png">PNG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button class="btn btn-primary" id="optOptimize">
+                <span>⚡</span>
+                <span>Optimize Image</span>
+              </button>
+              <button class="btn btn-outline" id="optDownload" disabled>
+                <span>💾</span>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="preview-card" id="optPreview">
+              <p>No image loaded yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resize & Crop Tool -->
+      <div id="resize" class="tool-panel">
+        <div class="tool-header">
+          <div class="tool-header-icon" style="background: var(--gradient-2);">🖼️</div>
+          <div>
+            <h2>Resize & Crop</h2>
+            <p>Resize images to perfect dimensions for any platform</p>
+          </div>
+        </div>
+
+        <div class="dropzone" id="resizeDropzone">
+          <div class="dropzone-content">
+            <div class="dropzone-icon">🖼️</div>
+            <h4>Drop image here or click to upload</h4>
+            <p>We'll help you resize it perfectly</p>
+          </div>
+        </div>
+
+        <h3 class="mt-4 mb-2">📐 Platform Presets</h3>
+        <div class="preset-grid">
+          <div class="preset-btn" onclick="applyPreset(1080, 1080, 'instagram-square')">
+            <div class="preset-icon">📸</div>
+            <div class="preset-name">Instagram Post</div>
+            <div class="preset-size">1080 × 1080</div>
+          </div>
+          <div class="preset-btn" onclick="applyPreset(1080, 1920, 'instagram-story')">
+            <div class="preset-icon">📱</div>
+            <div class="preset-name">Instagram Story</div>
+            <div class="preset-size">1080 × 1920</div>
+          </div>
+          <div class="preset-btn" onclick="applyPreset(1280, 720, 'youtube')">
+            <div class="preset-icon">🎥</div>
+            <div class="preset-name">YouTube Thumbnail</div>
+            <div class="preset-size">1280 × 720</div>
+          </div>
+          <div class="preset-btn" onclick="applyPreset(1200, 628, 'facebook')">
+            <div class="preset-icon">👍</div>
+            <div class="preset-name">Facebook Post</div>
+            <div class="preset-size">1200 × 628</div>
+          </div>
+          <div class="preset-btn" onclick="applyPreset(1200, 675, 'linkedin')">
+            <div class="preset-icon">💼</div>
+            <div class="preset-name">LinkedIn Post</div>
+            <div class="preset-size">1200 × 675</div>
+          </div>
+          <div class="preset-btn" onclick="applyPreset(1500, 500, 'twitter-header')">
+            <div class="preset-icon">🐦</div>
+            <div class="preset-name">Twitter Header</div>
+            <div class="preset-size">1500 × 500</div>
+          </div>
+        </div>
+
+        <div class="preview-card mt-4" id="resizePreview">
+          <p>Upload an image and select a preset</p>
+        </div>
+      </div>
+
+      <!-- Watermark Tool -->
+      <div id="watermark" class="tool-panel">
+        <div class="tool-header">
+          <div class="tool-header-icon" style="background: var(--gradient-3);">💧</div>
+          <div>
+            <h2>Watermark Adder</h2>
+            <p>Protect your content with custom watermarks</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4 class="mb-2">Base Image</h4>
+            <div class="dropzone" id="wmDropzone">
+              <div class="dropzone-content">
+                <div class="dropzone-icon">🖼️</div>
+                <h4>Drop base image here</h4>
+                <p>This will be watermarked</p>
+              </div>
+            </div>
+
+            <h4 class="mt-3 mb-2">Watermark/Logo</h4>
+            <input type="file" id="wmLogo" accept="image/*">
+            <p class="text-secondary mt-1" style="font-size: 0.9rem;">Upload a PNG with transparency for best results</p>
+
+            <div class="controls">
+              <div class="control-group">
+                <label class="control-label">
+                  💫 Opacity: <span id="opacityValue">60</span>%
+                </label>
+                <input type="range" id="wmOpacity" min="0" max="100" value="60">
+              </div>
+              <div class="control-group">
+                <label class="control-label">📍 Position</label>
+                <select id="wmPosition">
+                  <option value="bottom-right">Bottom Right</option>
+                  <option value="bottom-left">Bottom Left</option>
+                  <option value="top-right">Top Right</option>
+                  <option value="top-left">Top Left</option>
+                  <option value="center">Center</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button class="btn btn-primary" id="wmApply">
+                <span>✨</span>
+                <span>Apply Watermark</span>
+              </button>
+              <button class="btn btn-outline" id="wmDownload" disabled>
+                <span>💾</span>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="preview-card" id="wmPreview">
+              <p>Upload base image and logo to preview</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Headline Analyzer Tool -->
+      <div id="headline" class="tool-panel">
+        <div class="tool-header">
+          <div class="tool-header-icon" style="background: var(--gradient-4);">✍️</div>
+          <div>
+            <h2>Headline Analyzer</h2>
+            <p>Analyze and improve your headlines for maximum impact</p>
+          </div>
+        </div>
+
+        <textarea id="headlineInput" placeholder="Write your headline here... e.g., 'The Ultimate Guide to Content Creation in 2024'" rows="4"></textarea>
+
+        <div class="controls">
+          <button class="btn btn-primary" onclick="analyzeHeadline()">
+            <span>🔍</span>
+            <span>Analyze Headline</span>
+          </button>
+          <button class="btn btn-outline" onclick="copyHeadline()">
+            <span>📋</span>
+            <span>Copy</span>
+          </button>
+          <button class="btn btn-outline" onclick="clearHeadline()">
+            <span>🗑️</span>
+            <span>Clear</span>
+          </button>
+        </div>
+
+        <div id="headlineResults"></div>
+      </div>
+
+      <!-- Social Preview Tool -->
+      <div id="preview" class="tool-panel">
+        <div class="tool-header">
+          <div class="tool-header-icon" style="background: var(--gradient-1);">📱</div>
+          <div>
+            <h2>Social Post Preview</h2>
+            <p>Preview how your posts will look on different platforms</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="control-group">
+              <label class="control-label">✍️ Post Text</label>
+              <textarea id="postText" rows="6" placeholder="Write your post content here..."></textarea>
+            </div>
+
+            <div class="control-group mt-3">
+              <label class="control-label">🔗 Link (Optional)</label>
+              <input type="text" id="postLink" placeholder="https://example.com">
+            </div>
+
+            <div class="controls">
+              <button class="btn btn-primary" onclick="renderPreview('twitter')">
+                🐦 Twitter/X
+              </button>
+              <button class="btn btn-secondary" onclick="renderPreview('facebook')">
+                👍 Facebook
+              </button>
+              <button class="btn btn-outline" onclick="renderPreview('linkedin')">
+                💼 LinkedIn
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="mb-2">Preview</h4>
+            <div id="socialPreview" class="social-preview" style="min-height: 300px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+              Write a post and select a platform
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Line Break Tool -->
+      <div id="linebreak" class="tool-panel">
+        <div class="tool-header">
+          <div class="tool-header-icon" style="background: var(--gradient-2);">↩️</div>
+          <div>
+            <h2>Instagram Line Break Tool</h2>
+            <p>Format captions with proper line breaks for Instagram</p>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">✍️ Your Caption</label>
+          <textarea id="igInput" rows="8" placeholder="Type your Instagram caption here...
+
+Use double line breaks where you want spacing.
+
+Instagram normally removes extra spacing, but this tool fixes that!"></textarea>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" onclick="formatLineBreaks()">
+            <span>✨</span>
+            <span>Format for Instagram</span>
+          </button>
+          <button class="btn btn-outline" onclick="copyLineBreaks()">
+            <span>📋</span>
+            <span>Copy Formatted Text</span>
+          </button>
+          <button class="btn btn-outline" onclick="clearLineBreaks()">
+            <span>🗑️</span>
+            <span>Clear</span>
+          </button>
+        </div>
+
+        <div class="control-group mt-3">
+          <label class="control-label">📝 Formatted Output</label>
+          <div id="igOutput" class="output">Your formatted caption will appear here...</div>
+        </div>
+      </div>
+
+      <!-- Text Cleaner Tool -->
+      <div id="stripper" class="tool-panel">
+        <div class="tool-header">
+          <div class="tool-header-icon" style="background: var(--gradient-3);">🔎</div>
+          <div>
+            <h2>Text Cleaner</h2>
+            <p>Remove emojis, hashtags, and special characters from text</p>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">✍️ Input Text</label>
+          <textarea id="stripInput" rows="8" placeholder="Paste your text here with emojis 😊, #hashtags, and special characters..."></textarea>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" onclick="stripEmojis()">
+            <span>😊</span>
+            <span>Remove Emojis</span>
+          </button>
+          <button class="btn btn-primary" onclick="stripHashtags()">
+            <span>#️⃣</span>
+            <span>Remove Hashtags</span>
+          </button>
+          <button class="btn btn-secondary" onclick="stripAll()">
+            <span>🧹</span>
+            <span>Clean All</span>
+          </button>
+          <button class="btn btn-outline" onclick="copyStripped()">
+            <span>📋</span>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <div class="control-group mt-3">
+          <label class="control-label">📝 Cleaned Output</label>
+          <div id="stripOutput" class="output">Cleaned text will appear here...</div>
+        </div>
+
+        <div id="stripStats" class="mt-3"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">🎨 CreatorSafe • 100% Offline • Client-Side Processing</p>
+    <p>Built with ❤️ for content creators • No data collection • No tracking</p>
+  </footer>
+
+  <script>
+    // Global State
+    let currentImage = null;
+    let optimizedBlob = null;
+    let resizeImage = null;
+    let baseImage = null;
+    let logoImage = null;
+    let watermarkedBlob = null;
+
+    // Theme Toggle
+    function toggleTheme() {
+      const body = document.body;
+      const currentTheme = body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      body.setAttribute('data-theme', newTheme);
+      document.getElementById('themeIcon').textContent = newTheme === 'light' ? '☀️' : '🌙';
+      localStorage.setItem('theme', newTheme);
+    }
+
+    // Load saved theme
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.body.setAttribute('data-theme', savedTheme);
+      document.getElementById('themeIcon').textContent = savedTheme === 'light' ? '☀️' : '🌙';
+    });
+
+    // Switch Tool
+    function switchTool(toolId, element) {
+      document.querySelectorAll('.tool-item').forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+      document.querySelectorAll('.tool-panel').forEach(panel => panel.classList.remove('active'));
+      document.getElementById(toolId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // IMAGE OPTIMIZER
+    const optDropzone = document.getElementById('optDropzone');
+    const optQuality = document.getElementById('optQuality');
+    
+    optQuality.oninput = () => {
+      document.getElementById('qualityValue').textContent = optQuality.value;
+    };
+
+    optDropzone.onclick = () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = (e) => handleOptimizeImage(e.target.files);
+      input.click();
+    };
+
+    optDropzone.ondragover = (e) => {
+      e.preventDefault();
+      optDropzone.classList.add('drag');
+    };
+
+    optDropzone.ondragleave = () => optDropzone.classList.remove('drag');
+    
+    optDropzone.ondrop = (e) => {
+      e.preventDefault();
+      optDropzone.classList.remove('drag');
+      handleOptimizeImage(e.dataTransfer.files);
+    };
+
+    async function handleOptimizeImage(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+      
+      if (!file.type.startsWith('image/')) {
+        showMessage('optimizer', 'Please upload an image file', 'error');
+        return;
+      }
+
+      currentImage = await loadImage(file);
+      const preview = document.getElementById('optPreview');
+      
+      preview.innerHTML = `
+        <img src="${URL.createObjectURL(file)}" alt="Preview">
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Filename:</span>
+            <span class="stat-value">${escapeHtml(file.name)}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Original Size:</span>
+            <span class="stat-value">${formatFileSize(file.size)}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Dimensions:</span>
+            <span class="stat-value">${currentImage.width} × ${currentImage.height}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('optOptimize').onclick = async () => {
+      if (!currentImage) {
+        showMessage('optimizer', 'Please upload an image first', 'error');
+        return;
+      }
+
+      const quality = parseInt(optQuality.value) / 100;
+      const format = document.getElementById('optFormat').value;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = currentImage.width;
+      canvas.height = currentImage.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(currentImage, 0, 0);
+
+      optimizedBlob = await new Promise(resolve => {
+        canvas.toBlob(resolve, format, quality);
+      });
+
+      const preview = document.getElementById('optPreview');
+      const originalSize = currentImage.src ? await fetch(currentImage.src).then(r => r.blob()).then(b => b.size) : 0;
+      const reduction = originalSize > 0 ? ((originalSize - optimizedBlob.size) / originalSize * 100).toFixed(1) : 0;
+
+      preview.innerHTML = `
+        <img src="${URL.createObjectURL(optimizedBlob)}" alt="Optimized">
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Optimized Size:</span>
+            <span class="stat-value">${formatFileSize(optimizedBlob.size)}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Size Reduced:</span>
+            <span class="stat-value" style="color: var(--success);">${reduction}%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Format:</span>
+            <span class="stat-value">${format.split('/')[1].toUpperCase()}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('optDownload').disabled = false;
+      showMessage('optimizer', `Image optimized! Size reduced by ${reduction}%`, 'success');
+    };
+
+    document.getElementById('optDownload').onclick = () => {
+      if (!optimizedBlob) return;
+      const format = document.getElementById('optFormat').value;
+      const ext = format.split('/')[1];
+      downloadBlob(optimizedBlob, `optimized-${Date.now()}.${ext}`);
+    };
+
+    // RESIZE & CROP
+    const resizeDropzone = document.getElementById('resizeDropzone');
+
+    resizeDropzone.onclick = () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = (e) => handleResizeImage(e.target.files);
+      input.click();
+    };
+
+    resizeDropzone.ondragover = (e) => {
+      e.preventDefault();
+      resizeDropzone.classList.add('drag');
+    };
+
+    resizeDropzone.ondragleave = () => resizeDropzone.classList.remove('drag');
+
+    resizeDropzone.ondrop = (e) => {
+      e.preventDefault();
+      resizeDropzone.classList.remove('drag');
+      handleResizeImage(e.dataTransfer.files);
+    };
+
+    async function handleResizeImage(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+
+      if (!file.type.startsWith('image/')) {
+        showMessage('resize', 'Please upload an image file', 'error');
+        return;
+      }
+
+      resizeImage = await loadImage(file);
+      const preview = document.getElementById('resizePreview');
+      
+      preview.innerHTML = `
+        <img src="${URL.createObjectURL(file)}" alt="Preview">
+        <div class="stats mt-3">
+          <div class="stat-item">
+            <span class="stat-label">Current Size:</span>
+            <span class="stat-value">${resizeImage.width} × ${resizeImage.height}</span>
+          </div>
+        </div>
+        <p class="mt-2 text-secondary">Select a preset above to resize</p>
+      `;
+
+      showMessage('resize', 'Image loaded! Select a preset to resize', 'success');
+    }
+
+    async function applyPreset(width, height, name) {
+      if (!resizeImage) {
+        showMessage('resize', 'Please upload an image first', 'error');
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      const ratio = Math.max(width / resizeImage.width, height / resizeImage.height);
+      const sourceWidth = width / ratio;
+      const sourceHeight = height / ratio;
+      const sourceX = (resizeImage.width - sourceWidth) / 2;
+      const sourceY = (resizeImage.height - sourceHeight) / 2;
+
+      ctx.drawImage(resizeImage, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, width, height);
+
+      const blob = await new Promise(resolve => {
+        canvas.toBlob(resolve, 'image/jpeg', 0.92);
+      });
+
+      downloadBlob(blob, `${name}-${width}x${height}.jpg`);
+      showMessage('resize', `Image resized to ${width}×${height} and downloaded!`, 'success');
+    }
+
+    // WATERMARK
+    const wmDropzone = document.getElementById('wmDropzone');
+    const wmOpacity = document.getElementById('wmOpacity');
+
+    wmOpacity.oninput = () => {
+      document.getElementById('opacityValue').textContent = wmOpacity.value;
+    };
+
+    wmDropzone.onclick = () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = (e) => handleWatermarkBase(e.target.files);
+      input.click();
+    };
+
+    wmDropzone.ondragover = (e) => {
+      e.preventDefault();
+      wmDropzone.classList.add('drag');
+    };
+
+    wmDropzone.ondragleave = () => wmDropzone.classList.remove('drag');
+
+    wmDropzone.ondrop = (e) => {
+      e.preventDefault();
+      wmDropzone.classList.remove('drag');
+      handleWatermarkBase(e.dataTransfer.files);
+    };
+
+    async function handleWatermarkBase(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+
+      if (!file.type.startsWith('image/')) {
+        showMessage('watermark', 'Please upload an image file', 'error');
+        return;
+      }
+
+      baseImage = await loadImage(file);
+      const preview = document.getElementById('wmPreview');
+      
+      preview.innerHTML = `
+        <img src="${URL.createObjectURL(file)}" alt="Base image">
+        <p class="mt-2 text-secondary">Now upload a watermark/logo</p>
+      `;
+
+      showMessage('watermark', 'Base image loaded! Now upload your watermark', 'success');
+    }
+
+    document.getElementById('wmLogo').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      logoImage = await loadImage(file);
+      showMessage('watermark', 'Logo loaded! Click "Apply Watermark"', 'success');
+    };
+
+    document.getElementById('wmApply').onclick = async () => {
+      if (!baseImage || !logoImage) {
+        showMessage('watermark', 'Please upload both base image and logo', 'error');
+        return;
+      }
+
+      const opacity = parseInt(wmOpacity.value) / 100;
+      const position = document.getElementById('wmPosition').value;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = baseImage.width;
+      canvas.height = baseImage.height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.drawImage(baseImage, 0, 0);
+
+      const scale = Math.min(
+        baseImage.width * 0.25 / logoImage.width,
+        baseImage.height * 0.15 / logoImage.height,
+        1
+      );
+      const logoWidth = logoImage.width * scale;
+      const logoHeight = logoImage.height * scale;
+
+      let x, y;
+      const padding = 20;
+      
+      switch(position) {
+        case 'bottom-right':
+          x = baseImage.width - logoWidth - padding;
+          y = baseImage.height - logoHeight - padding;
+          break;
+        case 'bottom-left':
+          x = padding;
+          y = baseImage.height - logoHeight - padding;
+          break;
+        case 'top-right':
+          x = baseImage.width - logoWidth - padding;
+          y = padding;
+          break;
+        case 'top-left':
+          x = padding;
+          y = padding;
+          break;
+        case 'center':
+          x = (baseImage.width - logoWidth) / 2;
+          y = (baseImage.height - logoHeight) / 2;
+          break;
+      }
+
+      ctx.globalAlpha = opacity;
+      ctx.drawImage(logoImage, x, y, logoWidth, logoHeight);
+      ctx.globalAlpha = 1;
+
+      watermarkedBlob = await new Promise(resolve => {
+        canvas.toBlob(resolve, 'image/jpeg', 0.94);
+      });
+
+      const preview = document.getElementById('wmPreview');
+      preview.innerHTML = `
+        <img src="${URL.createObjectURL(watermarkedBlob)}" alt="Watermarked">
+        <div class="stats mt-3">
+          <div class="stat-item">
+            <span class="stat-label">Status:</span>
+            <span class="stat-value" style="color: var(--success);">✓ Watermarked</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Opacity:</span>
+            <span class="stat-value">${opacity * 100}%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Position:</span>
+            <span class="stat-value">${position.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('wmDownload').disabled = false;
+      showMessage('watermark', 'Watermark applied successfully!', 'success');
+    };
+
+    document.getElementById('wmDownload').onclick = () => {
+      if (!watermarkedBlob) return;
+      downloadBlob(watermarkedBlob, `watermarked-${Date.now()}.jpg`);
+    };
+
+    // HEADLINE ANALYZER
+    function analyzeHeadline() {
+      const text = document.getElementById('headlineInput').value.trim();
+      
+      if (!text) {
+        showMessage('headline', 'Please write a headline first', 'error');
+        return;
+      }
+
+      const words = text.split(/\s+/).filter(Boolean);
+      const chars = text.length;
+      const wordCount = words.length;
+      const readingTime = Math.max(1, Math.round(wordCount / 200 * 60));
+
+      const powerWords = ['best', 'free', 'new', 'now', 'easy', 'proven', 'save', 'secret', 'quick', 
+                          'exclusive', 'limited', 'amazing', 'ultimate', 'complete', 'essential', 
+                          'perfect', 'incredible', 'revolutionary', 'breakthrough', 'powerful'];
+      const foundPowerWords = [];
+      const lowerText = text.toLowerCase();
+      powerWords.forEach(word => {
+        if (lowerText.includes(word)) foundPowerWords.push(word);
+      });
+
+      const positiveWords = ['good', 'great', 'love', 'best', 'easy', 'win', 'success', 'amazing', 
+                             'excellent', 'perfect', 'wonderful', 'fantastic', 'awesome'];
+      const negativeWords = ['bad', 'worst', 'failed', 'hate', 'problem', 'error', 'risk', 'difficult', 
+                             'terrible', 'horrible', 'awful'];
+      
+      let sentimentScore = 0;
+      positiveWords.forEach(word => {
+        if (lowerText.includes(word)) sentimentScore++;
+      });
+      negativeWords.forEach(word => {
+        if (lowerText.includes(word)) sentimentScore--;
+      });
+
+      const sentiment = sentimentScore > 0 ? 'Positive 😊' : sentimentScore < 0 ? 'Negative 😔' : 'Neutral 😐';
+
+      const emotionalWords = ['you', 'your', 'because', 'instantly', 'new'];
+      const foundEmotional = [];
+      emotionalWords.forEach(word => {
+        if (lowerText.includes(word)) foundEmotional.push(word);
+      });
+
+      let charFeedback = '';
+      if (chars < 40) charFeedback = 'Too short - aim for 40-60 characters';
+      else if (chars >= 40 && chars <= 60) charFeedback = 'Perfect length! ✓';
+      else charFeedback = 'A bit long - try to be more concise';
+
+      const results = document.getElementById('headlineResults');
+      results.innerHTML = `
+        <div class="analysis-grid">
+          <div class="analysis-card">
+            <div class="value">${wordCount}</div>
+            <div class="label">Words</div>
+          </div>
+          <div class="analysis-card">
+            <div class="value">${chars}</div>
+            <div class="label">Characters</div>
+          </div>
+          <div class="analysis-card">
+            <div class="value">${readingTime}s</div>
+            <div class="label">Read Time</div>
+          </div>
+          <div class="analysis-card">
+            <div class="value">${foundPowerWords.length}</div>
+            <div class="label">Power Words</div>
+          </div>
+        </div>
+
+        <div class="preview-card mt-3">
+          <h4 class="mb-2">📊 Analysis</h4>
+          
+          <div class="stat-item" style="padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+            <span class="stat-label">Length Assessment:</span>
+            <span class="stat-value">${charFeedback}</span>
+          </div>
+          
+          <div class="stat-item" style="padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+            <span class="stat-label">Sentiment:</span>
+            <span class="stat-value">${sentiment}</span>
+          </div>
+
+          ${foundPowerWords.length > 0 ? `
+            <div style="padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+              <div class="stat-label" style="margin-bottom: 0.75rem;">Power Words Found:</div>
+              <div class="power-words">
+                ${foundPowerWords.map(word => `<span class="power-word">${word}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${foundEmotional.length > 0 ? `
+            <div style="padding: 0.75rem 0;">
+              <div class="stat-label" style="margin-bottom: 0.75rem;">Emotional Triggers:</div>
+              <div class="power-words">
+                ${foundEmotional.map(word => `<span class="power-word" style="background: rgba(59, 130, 246, 0.1); color: var(--accent-3); border-color: rgba(59, 130, 246, 0.2);">${word}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="mt-3" style="padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 12px; border: 1px solid var(--success);">
+            <strong style="color: var(--success);">💡 Tips:</strong>
+            <ul style="margin-top: 0.5rem; padding-left: 1.5rem; line-height: 1.8; color: var(--text-secondary);">
+              <li>Use numbers for specificity (e.g., "7 Ways" instead of "Ways")</li>
+              <li>Include power words to grab attention</li>
+              <li>Keep it under 60 characters for social media</li>
+              <li>Use emotional triggers like "you" or "your"</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyHeadline() {
+      const text = document.getElementById('headlineInput').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+      showMessage('headline', 'Headline copied to clipboard!', 'success');
+    }
+
+    function clearHeadline() {
+      document.getElementById('headlineInput').value = '';
+      document.getElementById('headlineResults').innerHTML = '';
+    }
+
+    // SOCIAL PREVIEW
+    function renderPreview(platform) {
+      const text = document.getElementById('postText').value.trim();
+      const link = document.getElementById('postLink').value.trim();
+
+      if (!text) {
+        showMessage('preview', 'Please write some post text first', 'error');
+        return;
+      }
+
+      const preview = document.getElementById('socialPreview');
+      let html = '';
+
+      if (platform === 'twitter') {
+        html = `
+          <div class="social-header">
+            <div class="social-avatar">YU</div>
+            <div>
+              <div class="social-username">Your Name</div>
+              <div class="social-handle">@yourhandle</div>
+            </div>
+          </div>
+          <div class="social-content">${escapeHtml(text).replace(/\n/g, '<br>')}</div>
+          ${link ? `<a href="${escapeHtml(link)}" class="social-link" target="_blank">🔗 ${escapeHtml(link)}</a>` : ''}
+          <div style="display: flex; gap: 2rem; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+            <span>💬 Reply</span>
+            <span>🔁 Retweet</span>
+            <span>❤️ Like</span>
+            <span>📊 View</span>
+          </div>
+        `;
+      } else if (platform === 'facebook') {
+        html = `
+          <div class="social-header">
+            <div class="social-avatar" style="background: var(--gradient-3);">YP</div>
+            <div>
+              <div class="social-username" style="color: var(--accent-3);">Your Page</div>
+              <div class="social-handle">Just now • 🌐</div>
+            </div>
+          </div>
+          <div class="social-content">${escapeHtml(text).replace(/\n/g, '<br>')}</div>
+          ${link ? `<a href="${escapeHtml(link)}" class="social-link" target="_blank">🔗 ${escapeHtml(link)}</a>` : ''}
+          <div style="display: flex; justify-content: space-around; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem;">
+            <span>👍 Like</span>
+            <span>💬 Comment</span>
+            <span>↗️ Share</span>
+          </div>
+        `;
+      } else if (platform === 'linkedin') {
+        html = `
+          <div class="social-header">
+            <div class="social-avatar" style="background: var(--gradient-4);">YN</div>
+            <div>
+              <div class="social-username" style="color: #0a66c2;">Your Name</div>
+              <div class="social-handle">Professional Title • 1h</div>
+            </div>
+          </div>
+          <div class="social-content">${escapeHtml(text).replace(/\n/g, '<br>')}</div>
+          ${link ? `<a href="${escapeHtml(link)}" class="social-link" target="_blank">🔗 ${escapeHtml(link)}</a>` : ''}
+          <div style="display: flex; justify-content: space-around; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem;">
+            <span>👍 Like</span>
+            <span>💬 Comment</span>
+            <span>🔄 Repost</span>
+            <span>📤 Send</span>
+          </div>
+        `;
+      }
+
+      preview.innerHTML = html;
+      showMessage('preview', `${platform.charAt(0).toUpperCase() + platform.slice(1)} preview generated!`, 'success');
+    }
+
+    // LINE BREAK TOOL
+    function formatLineBreaks() {
+      const text = document.getElementById('igInput').value;
+      
+      if (!text) {
+        showMessage('linebreak', 'Please enter some text first', 'error');
+        return;
+      }
+
+      const zeroWidthSpace = '\u200B';
+      const formatted = text.split('\n').map(line => line.trim()).join(zeroWidthSpace + '\n' + zeroWidthSpace);
+
+      document.getElementById('igOutput').textContent = formatted;
+      showMessage('linebreak', 'Text formatted for Instagram! Click copy to use it.', 'success');
+    }
+
+    function copyLineBreaks() {
+      const output = document.getElementById('igOutput').textContent;
+      
+      if (!output || output === 'Your formatted caption will appear here...') {
+        showMessage('linebreak', 'Please format some text first', 'error');
+        return;
+      }
+
+      navigator.clipboard.writeText(output);
+      showMessage('linebreak', 'Copied! Paste directly into Instagram.', 'success');
+    }
+
+    function clearLineBreaks() {
+      document.getElementById('igInput').value = '';
+      document.getElementById('igOutput').textContent = 'Your formatted caption will appear here...';
+    }
+
+    // TEXT CLEANER
+    function stripEmojis() {
+      const text = document.getElementById('stripInput').value;
+      
+      if (!text) {
+        showMessage('stripper', 'Please enter some text first', 'error');
+        return;
+      }
+
+      const stripped = text.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '');
+      
+      document.getElementById('stripOutput').textContent = stripped;
+      
+      const emojiCount = text.length - stripped.length;
+      showStats(text.length, stripped.length, emojiCount, 'emojis');
+    }
+
+    function stripHashtags() {
+      const text = document.getElementById('stripInput').value;
+      
+      if (!text) {
+        showMessage('stripper', 'Please enter some text first', 'error');
+        return;
+      }
+
+      const hashtagCount = (text.match(/#\w+/g) || []).length;
+      const stripped = text.replace(/#\w+/g, '').replace(/\s+/g, ' ').trim();
+      
+      document.getElementById('stripOutput').textContent = stripped;
+      showStats(text.length, stripped.length, hashtagCount, 'hashtags');
+    }
+
+    function stripAll() {
+      const text = document.getElementById('stripInput').value;
+      
+      if (!text) {
+        showMessage('stripper', 'Please enter some text first', 'error');
+        return;
+      }
+
+      let stripped = text.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '');
+      const hashtagCount = (stripped.match(/#\w+/g) || []).length;
+      stripped = stripped.replace(/#\w+/g, '');
+      stripped = stripped.replace(/\s+/g, ' ').trim();
+      
+      document.getElementById('stripOutput').textContent = stripped;
+      
+      const totalRemoved = text.length - stripped.length;
+      showStats(text.length, stripped.length, totalRemoved, 'items (emojis & hashtags)');
+    }
+
+    function copyStripped() {
+      const output = document.getElementById('stripOutput').textContent;
+      
+      if (!output || output === 'Cleaned text will appear here...') {
+        showMessage('stripper', 'Please clean some text first', 'error');
+        return;
+      }
+
+      navigator.clipboard.writeText(output);
+      showMessage('stripper', 'Cleaned text copied to clipboard!', 'success');
+    }
+
+    function showStats(original, cleaned, removed, type) {
+      const stats = document.getElementById('stripStats');
+      stats.innerHTML = `
+        <div class="preview-card">
+          <h4 class="mb-2">📊 Cleaning Statistics</h4>
+          <div class="stat-item">
+            <span class="stat-label">Original length:</span>
+            <span class="stat-value">${original} characters</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Cleaned length:</span>
+            <span class="stat-value">${cleaned} characters</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Removed:</span>
+            <span class="stat-value" style="color: var(--success);">${removed} ${type}</span>
+          </div>
+        </div>
+      `;
+      showMessage('stripper', `Successfully removed ${removed} ${type}!`, 'success');
+    }
+
+    // UTILITY FUNCTIONS
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function showMessage(toolId, message, type = 'success') {
+      const toolPanel = document.getElementById(toolId);
+      if (!toolPanel) return;
+
+      const existingMessages = toolPanel.querySelectorAll('.message');
+      existingMessages.forEach(msg => msg.remove());
+
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${type}`;
+      
+      const icon = type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ';
+      messageDiv.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`;
+      
+      toolPanel.appendChild(messageDiv);
+
+      setTimeout(() => {
+        messageDiv.style.opacity = '0';
+        messageDiv.style.transform = 'translateY(-20px)';
+        setTimeout(() => messageDiv.remove(), 300);
+      }, 5000);
+    }
+
+    // Add particle effect on button clicks
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-primary')) {
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            particle.style.width = '8px';
+            particle.style.height = '8px';
+            particle.style.borderRadius = '50%';
+            particle.style.background = 'var(--accent)';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '9999';
+            particle.style.transition = 'all 0.6s ease-out';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+              particle.style.transform = `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)`;
+              particle.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => particle.remove(), 600);
+          }, i * 50);
+        }
+      }
+    });
+
+    console.log('%c🎨 CreatorSafe Loaded!', 'font-size: 20px; color: #f43f5e; font-weight: bold;');
+    console.log('%cAll tools are running offline in your browser.', 'font-size: 12px; color: #64748b;');
+  </script>
+</body>
+</html>
